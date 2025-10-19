@@ -1,0 +1,1393 @@
+Go dili hersey: for backend 
+************************************************************************************
+package main
+
+import (
+	"fmt"
+	"reflect"
+)
+
+func main() {
+	//mensubetmeler
+	var a string = "salam"
+	var b = 127
+	booll := false
+	fmt.Println(a, reflect.TypeOf(a))
+	fmt.Println(b, reflect.TypeOf(b))
+	fmt.Println(booll)
+	fmt.Print(b)
+	// Console.ReadLine();
+	var input string
+	fmt.Print("Bir şey yazın: ")
+	fmt.Scanln(&input)
+	fmt.Println("Siz yazdınız:", input)
+}
+
+***********************************************************************************
+arraylar ve slicelar
+        1ci usul
+        var arr [3]int
+	arr[0] = 1
+	arr[1] = 9
+	arr[2] = 0
+	fmt.Println(arr) 
+
+	var arr = []int{1, 2, 3, 4, 5, 6, 7} slice
+	fmt.Println(arr)
+        2ci usul
+	var arr = [7]int{1, 2, 3, 4, 5, 6, 7} arr
+	fmt.Println(arr)
+
+***********************************************************************************
+if ve else operatoru
+
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	a := 7
+	if a > 8 {
+		fmt.Println("8den boyukdur")
+	} else if a < 8 {
+		fmt.Println("8den kicikdir")
+	} else {
+		fmt.Println("8e beraberdir")
+	}
+
+}
+
+************************************************************************************
+for dovrleri,burada while ve do while dovrleri yoxdu :(
+
+bu yazilis while a beraberdir:
+
+        a := 1
+	for a <= 10 {
+		fmt.Println(a)
+		a++
+	}
+ 
+bu yazilis ise for-a beraberdir:
+
+        for a := 1; a <= 10; a++ {
+		fmt.Println(a)
+	   }
+
+arrda ededleri almaq:
+
+        var nums = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 20}
+
+	for index := 0; index < len(nums); index++ {
+		fmt.Println(nums[index])
+	}
+*********************************************************************************
+Maps verilen tipleri:
+
+1ci usul :
+
+var names map[string]int
+	names = make(map[string]int, 0)
+	names["apple"] = 1
+	names["orange"] = 2
+	names["peach"] = 3
+	fmt.Println(names) //map[apple:1 orange:2 peach:3]
+	fmt.Println(names["apple"]) // 1
+	fmt.Println(names["appless"])// 0
+
+2ci usul :
+
+names := map[string]int{
+		"apple":  1,
+		"orange": 2,
+		"peach":  3,
+	}
+        delete(names,"apple")
+	fmt.Println(names)
+**********************************************************************************
+FOR EACH dovrleri:
+                                                  
+var nums = []int{1, 2, 3, 4}
+
+	for index, value := range nums {        
+		fmt.Println(index, value)
+	}
+        
+        ter: 0 1
+             1 2
+             2 3
+             3 4
+Qeyd : Istifade etmediyimiz deyerleri "_" le evez ede bilerik.
+
+var nums = []int{1, 2, 3, 4}
+
+	for _, value := range nums {        
+		fmt.Println(index, value)
+	}
+        
+        ter:  1
+              2
+              3
+              4
+
+herfleri almaq :
+
+var a = "Golang"
+
+	for _, character := range a {
+		fmt.Printf(" %c\n", character)
+	}
+
+        ter :  G
+               o
+               l
+               a
+               n
+               g
+
+maplerede for each :
+
+var names = map[string]int{
+		"apple":  1,
+		"orange": 2,
+		"peach":  3,
+	}
+	for key, value := range names {
+
+		fmt.Printf("%s, %d\n", key, value)
+	}
+
+         ter :apple, 1
+              orange, 2
+              peach, 3
+***************************************************************************************
+Funksiyalar :
+
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	Add(1, 2)
+}
+
+func Add(a int, b int) {
+	fmt.Println(a + b)
+}
+
+
+ve ya :
+
+package main
+
+import "fmt"
+
+func main() {
+	total := Add(1, 2566)
+
+	fmt.Println(total)
+}
+
+func Add(a int, b int) int {
+	return a + b
+}
+
+c#dan ferqli funksiyasi daha cox delegatlara benezeyir func olan delegata :
+
+package main
+
+import "fmt"
+
+func main() {
+	total, differ := Colcluation(4, 67) //total = a + b, differ = a * b
+
+	fmt.Println(total, differ)
+}
+
+func Colcluation(a int, b int) (int, int) {
+	return a + b, a * b
+}
+
+
+slice-daki edelerin cemi :
+
+package main
+
+import "fmt"
+
+func main() {
+	var a = []int{1, 2, 3, 4}
+
+	fmt.Println(Sum(a))
+
+}
+
+func Sum(a []int) int {
+	sum := 0
+	for _, value := range a {
+		sum += value
+	}
+
+	return sum
+}
+
+istenilen qeder value yeni ededi toplamaq ve s etmek ucun :
+
+package main
+
+import "fmt"
+
+func main() {
+
+	fmt.Println(Sum(1, 2, 4, 56, 7, 8, 90000, 55566778899))
+        fmt.Println(Sum(1, 2, 4, 56, 7, 8,555))
+
+}
+
+func Sum(numbers ...int) int {
+	sum := 0
+
+	for _, value := range numbers {
+		sum += value
+	}
+
+	return sum
+}
+**************************************************************************
+Pointerların Kullanımı :
+
+Pointer Go-da (Golang) bir dəyişənin yaddaşdakı ünvanını göstərən dəyişəndir. Yəni, pointer vasitəsilə hər hansı bir dəyişənin öz dəyərinə yox, onun yaddaşda yerləşdiyi ünvana çıxış edirsən.Əgər normal dəyişən bir dəyəri saxlayırsa, pointer həmin dəyişənin ünvanını saxlayır.
+
+package main
+
+import "fmt"
+
+func main() {
+	var a int = 15
+
+	var p *int = &a //& anin unvanini gosterir,* ise pointer yaratmaq ucun istifade olunur
+
+	fmt.Println(a)
+	fmt.Println(p)
+        fmt.Println(*p) // unvandaki deyeri qaytarir
+}
+
+        ter = 15
+              0xc00000a0e8
+              15
+pointerlar esasen bunu ucun istifade olunur :
+
+package main
+
+import "fmt"
+
+func main() {
+	var a int = 15
+
+	var p *int = &a
+
+	fmt.Println(a)
+
+	*p = 20
+	fmt.Println(a)
+
+}
+
+            ter = 15
+                  20
+
+arraylerde pointerlarin rolu :
+
+package main
+
+import "fmt"
+
+func main() {
+	var a = []int{1, 2, 3, 4}
+
+	fmt.Println(a)
+	ChangeValue(a)
+	fmt.Println(a)
+
+}
+
+func ChangeValue(nums []int) {
+	nums[0] = 1000
+}
+
+       ter = [1 2 3 4]
+             [1000 2 3 4]
+bu misalda slicelar arrayler reference tip oldugu ucun o pointerdeki unvana gedir ve ededi deyisir.
+***************************************************************************************************************************
+Structlar : structlar classlari evez edir.
+
+package main
+
+import "fmt"
+
+func main() {
+        // birinci nov yazilis
+	/*var Customer1 Customer
+	Customer1.age = 18
+	Customer1.id = 1
+	Customer1.name = "Elekber"
+
+	fmt.Println(Customer1)*/ 
+        
+        // 2ci nov yazilis
+	var Customer1 = Customer{id: 2, name: "Alek", age: 19}
+
+	fmt.Println(Customer1)
+}
+
+type Customer struct {
+	id   int64
+	name string
+	age  int8
+}
+
+          ter : {1 Elekber 18}
+                {2 Alek 19}
+
+structlarda funklardanda istifade olunur :
+
+
+package main
+
+import "fmt"
+
+func main() {
+
+	var Customer1 = Customer{id: 2, name: "Alek", age: 19}
+
+	Customer1.ToString()
+}
+
+type Customer struct {
+	id   int64
+	name string
+	age  int8
+}
+
+func (customer Customer) ToString() {
+	fmt.Printf("Name %s,Age %d\n", customer.name, customer.age)
+}
+
+             ter : Name Alek,Age 19
+
+strustlar + pointerlar + funksiyalar :
+
+package main
+
+import "fmt"
+
+func main() {
+
+	var Customer1 = Customer{id: 2, name: "Alek", age: 19}
+
+	ChangeName(&Customer1)
+	Customer1.ToString()
+}
+
+type Customer struct {
+	id   int64
+	name string
+	age  int8
+}
+
+func ChangeName(customer *Customer) {
+	customer.name = "Mehemmed"
+
+}
+
+func (customer Customer) ToString() {
+	fmt.Printf("Name %s,Age %d\n", customer.name, customer.age)
+}
+
+
+               ter : Name Mehemmed,Age 19
+
+ve ya daha yaxsi usul :
+
+package main
+
+import "fmt"
+
+func main() {
+
+	var Customer1 = Customer{id: 2, name: "Alek", age: 19}
+
+	Customer1.ChangeName("Rza")
+	Customer1.ToString()
+}
+
+type Customer struct {
+	id   int64
+	name string
+	age  int8
+}
+
+func (customer *Customer) ChangeName(newName string) {
+	customer.name = newName
+}
+
+func (customer Customer) ToString() {
+	fmt.Printf("Name %s,Age %d\n", customer.name, customer.age)
+}
+           ter : Name Rza,Age 19
+*************************************************************************************************************
+Interfacelerin Mantığı ve Kullanımı - 1 :
+
+polymorphism aid numune : golangda polymorphism yaratmaq ucun interfaceden istifade olunur
+package main
+
+Interface – “nə etməli olduğunu bildirən” bir şablondur. Yəni, bir və ya bir neçə metod imzasını müəyyən edir, amma həmin metodların necə işlədiyini göstərmir.
+
+Sadə dillə:
+Təsəvvür et ki, bir uzaqdan idarəetmə pultu var. Pultun düymələri var (məsələn: On(), Off()), amma pult televizora, ventilyatora, ya da lampaya qoşula bilər. Bu cihazların hamısı eyni düymələrə reaksiya verir, amma hər biri fərqli cür işləyir.
+
+
+import "fmt"
+
+func main() {
+	var product IShippable
+	product = &Book{desi: 10}
+
+	fmt.Println(product.ShippingCost())
+
+	product = &Electronic{desi: 30}
+
+	fmt.Println(product.ShippingCost())
+	
+}
+
+type IShippable interface {
+	ShippingCost() int
+}
+
+type Book struct {
+	desi int
+}
+
+type Electronic struct {
+	desi int
+}
+
+func (book *Book) ShippingCost() int {
+	return 5 + book.desi*2
+}
+func (electroinc *Electronic) ShippingCost() int {
+	return 10 + electroinc.desi*3
+}
+
+func CalculateTotal(books []Book) int {
+	total := 0
+	for _, book := range books {
+		total += book.ShippingCost()
+	}
+	return total
+}
+ 
+interfeyse aid numune :
+
+package main
+
+import "fmt"
+
+type IShippable interface {
+	ShippingCost() int
+}
+
+type Book struct {
+	desi int
+}
+
+type Electronic struct {
+	desi int
+}
+
+type Flowers struct {
+	desi int
+}
+
+func main() {
+	var products []IShippable = []IShippable{
+		&Book{desi: 10},
+		&Book{desi: 20},
+		&Electronic{desi: 10},
+		&Flowers{desi: 23},
+	}
+	fmt.Println(CalculateTotal(products))
+
+}
+
+func CalculateTotal(products []IShippable) int {
+	total := 0
+	for _, product := range products {
+		total += product.ShippingCost()
+	}
+	return total
+}
+
+func (book *Book) ShippingCost() int {
+	return 5 + book.desi*2
+}
+func (electroinc *Electronic) ShippingCost() int {
+	return 10 + electroinc.desi*3
+}
+
+func (flower *Flowers) ShippingCost() int {
+	return 50 + flower.desi*9
+}
+
+***********************************************************************************************************
+Go'da Defer ve Panic Kullanımı :
+
+C#daki try catch finally e benzeyir :
+
+defer açar sözü, bir funksiyanı hazırda icra olunan funksiyadan çıxmadan əvvəl, amma çıxış zamanı işə salmaq üçün istifadə olunur.
+Təsəvvür et:
+Bir qapını açdın, işin bitdikdə isə onu mütləq bağlamalısan. defer sənə “bu işi sonra et, amma mütləq et” deyir.
+
+panic açar sözü, Go proqramında kritik bir səhv baş verdiyini göstərmək və icranı dayandırmaq üçün istifadə olunur.
+Təsəvvür et:
+Bir problem olur, məsələn, mühüm bir fayl tapılmır – proqram “panikaya düşür” və deyir: “Mən davam edə bilmərəm.” Amma çıxmadan əvvəl defer dediyin işləri (məsələn, qapını bağlamaq) görür.
+
+defer-e (stack-e benzeyir) aid numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	defer fmt.Println("Hello")
+	fmt.Println("World")
+}
+
+          ter : World
+                Hello
+
+panic-e aid numune (panic olan zaman proqram qurtarir ve ondan sonraki kodlar islemir) :
+
+package main
+
+import "fmt"
+
+func main() {
+	var condition = true
+	if condition {
+		panic("An error occurred")
+	}
+	Cleanup()
+
+}
+func Cleanup() {
+	fmt.Println("Clean up worked")
+}
+
+           ter : panic: An error occurred
+
+                 goroutine 1 [running]:
+                 main.main()
+                             C:/Users/user/İş masası/myprojectsallofthem/go projects/interface_2/main.go:8 +0x25
+                 exit status 2
+
+elave numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	var condition = true
+
+	defer Cleanup()
+	if condition {
+		panic("An error occurred")
+	}
+
+}
+func Cleanup() {
+	fmt.Println("Clean up worked")
+}
+
+             ter : Clean up worked
+                   panic: An error occurred
+
+                   goroutine 1 [running]:
+                   main.main()
+                              C:/Users/user/İş masası/myprojectsallofthem/go projects/interface_2/main.go:10 +0x3e
+                   exit status 2
+
+**************************************************************************************************************************************
+Değişken Kapsamları (Variable Scopes) :
+
+Go dilində variable scope (dəyişənin əhatə dairəsi), bir dəyişənin proqramın hansı hissəsində mövcud olduğunu və istifadə oluna biləcəyini müəyyən edir.
+
+Sadə desək, bir dəyişəni harada elan etdinsə, o dəyişən yalnız həmin sahədə (blokda, funksiyada və ya faylda) işləyəcək. Əgər bir dəyişən funksiyanın içində elan olunubsa, o dəyişən yalnız o funksiyanın içində işləyir — bu, local scope adlanır. Əgər dəyişən funksiyadan kənarda (paket səviyyəsində) elan olunubsa, o artıq global scope-da olur və həmin faylın (və ya bəzən bütün paketin) daxilində istifadə oluna bilər.
+
+Bu konsepsiya proqramın strukturunu, təhlükəsizliyini və yaddaş istifadəsini səmərəli idarə etməyə kömək edir.
+
+1. Local Scope (yerli əhatə dairəsi)
+Bu, dəyişənin yalnız müəyyən bir blok (məsələn, if, for, func) daxilində işlədiyi sahədir. Ən çox funksiyalar daxilində istifadə olunur. Blokdan kənarda bu dəyişən görünmür. Block scope ⊂ Function scope ⊂ Package scope
+
+1*. Block Scope
+Dəyişən yalnız müəyyən bir blok daxilində (məsələn, if, for, switch, {} ilə əhatələnmiş istənilən hissə) istifadə oluna bilər.
+Blokdan kənara çıxan kimi dəyişən "görünməz" olur.
+Bu, ən lokal səviyyəli scope-dur.
+
+ 2*. Function Scope
+Dəyişən bir funksiyanın daxilində elan olunubsa, o dəyişən yalnız həmin funksiyanın içində keçərlidir.
+Başqa funksiyalarda həmin dəyişənə çıxış yoxdur.
+Function scope, block scope-dan daha genişdir, çünki bir funksiyada birdən çox blok ola bilər və dəyişən funksiyanın bütün daxilində keçərli olur.
+
+
+2. Package Scope (paket səviyyəli əhatə dairə)
+Əgər dəyişən funksiyadan kənarda, amma package daxilində elan olunubsa, bu dəyişən həmin fayl daxilindəki bütün funksiyalar tərəfindən istifadə oluna bilər. Bu dəyişənə yalnız həmin paket daxilindən çıxış mümkündür (əgər ad kiçik hərflə başlayıbsa).
+
+3. File Scope / Global Scope (fayl və ya qlobal səviyyəli əhatə dairə)
+Go dilində klassik "global" anlayış geniş yayılmış deyil. Amma paket səviyyəsində export (ixrac olunan) dəyişənlər varsa (yəni adı böyük hərflə başlayırsa), o zaman bu dəyişənə başqa paketlərdən də çıxış mümkündür. Bu vəziyyətdə həmin dəyişən "global" hesab edilə bilər, amma bu, Go-nun modullu strukturu daxilində olur.
+
+
+block scope aid numune :
+
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	var condition = true
+	if condition {
+		//blok scope
+		var x = 10
+		fmt.Println(x)
+	}
+	fmt.Println(x) // burada x-in altindan qirmizi xett cekecek cunki x if skopkasinin daxilindedi
+}
+
+
+function scope-a aid numune :
+
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	test()
+	fmt.Println(x,y) // burada x ve y - in altindan xett cekecek
+}
+
+func test() {
+	var x int = 12
+	var y int = 13
+	fmt.Println(x,y)
+}
+
+global scopa aid numune 
+
+package main
+
+import (
+	"fmt"
+)
+
+var x = 10 // x global scope oldugu ucun her yerde isleyecek
+
+func main() {
+	fmt.Println(x)
+	test()
+}
+
+func test() {
+	fmt.Println(x)
+}
+
+elave numune :
+
+package main
+
+import (
+	"fmt"
+)
+
+var x = 10
+
+func main() {
+	fmt.Println(x)
+	test()
+	fmt.Println(x)
+}
+
+func test() {
+	var x = 23 
+	fmt.Println(x)  // oz daxilindeki x i cap edecek globaldaki yox
+}
+ 
+              ter : 10
+                    23
+                    10
+
+ elave bir numunede(amma menasizdi :( ) :
+
+package main
+
+import (
+	"fmt"
+)
+
+var x = 10
+
+func main() {
+	fmt.Println(x)
+	test()
+	fmt.Println(x)
+}
+
+func test() {
+	x = 23
+	fmt.Println(x)
+}
+
+bu zaman ter : 10
+               23
+               23 
+***************************************************************************************************************
+Function Literals :
+               
+Function literals (və ya anonymous functions) Go dilində adsız funksiyalardır. Onlar, ad verilmədən yazılan və dəyişən kimi istifadə oluna bilən funksiyalardır.
+
+Nəyə yarayır?
+Function literals Go-da dinamik davranışları təyin etmək, callback-lər yaratmaq, qısa və sadə funksiyaları yerində (inline) yazmaq üçün istifadə olunur. Məsələn, bir funksiyanı yalnız bir dəfə istifadə etmək istəyirsənsə və ayrıca ad verməyə ehtiyac yoxdursa, function literal daha qısa və praktik olur.
+
+Başqa sözlə:
+Bu, sanki "funksiyanı oradaca yaradıb istifadə et" deməkdir.
+
+
+Function Literals numune :
+
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	func() {
+		fmt.Println("salam")
+	}()
+
+}
+
+elave numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	func(x int, y int) {
+		fmt.Println(x + y)
+	}(3, 9)
+
+}
+
+           ter : 12
+
+elave numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	add := func(x int, y int) int {
+		return x + y
+	}
+
+	fmt.Println(add(1, 2))
+}
+
+           ter : 3
+
+elave numune :
+
+package main
+
+import "fmt"
+
+func main() {
+
+	add := func(x int, y int) int {
+		return x + y
+	}
+
+	Vurma := func(x int, y int) int {
+		return x * y
+	}
+	a, b := Calculator(3, 5, add, Vurma)
+
+	fmt.Println(a, b)
+}
+
+func Calculator(x int, y int, f1 func(int, int) int, f2 func(int, int) int) (int, int) {
+	return f1(x, y), f2(x, y)
+}
+
+               ter : 8 15
+**********************************************************************************************************************
+Golangde Error Handling :
+
+Qeyd : nil == null (referans tiplerde olur ancaq )
+
+Error-a aid numune :
+
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+
+	fileData, err := os.ReadFile("sample.txt")
+
+	if err != nil {
+		fmt.Println(err)
+	} else {
+		fmt.Println(fileData)
+	}
+}
+                 
+                 ter : open sample.txt: The system cannot find the file specified.
+
+
+elave numune :
+
+
+package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+func main() {
+
+	result, err := Divide(10, 0)
+	if err != nil {
+		fmt.Println(err)
+	} else {
+		fmt.Println(result)
+	}
+}
+
+func Divide(x int, y int) (int, error) {
+	if y == 0 {
+		return 0, errors.New("y 0 ola bilmez")
+	}
+	return x / y, nil
+
+}  
+
+                                    ter :  y 0 ola bilmez
+
+*****************************************************************************************************************************
+Go Routines Nedir ? Go Routine ve Wait Grouplar 
+
+Go Routines — Go proqramlaşdırma dilində eyni anda bir neçə işi paralel şəkildə yerinə yetirməyə imkan verən yüngül "iş parçalarıdır".
+
+Sadə desək, go routine — proqramın içində paralel işləyən ayrı bir funksiyadır. O, əsas proqramın gedişini dayandırmadan işləyir və bu sayədə performansı artırır.
+
+Əsas xüsusiyyətləri:
+
+Yüngüldür (çox az yaddaş istifadə edir)
+
+Asinxrondur (gözləmədən işləyir)
+
+"go" açar sözü ilə başlayır
+
+Yəni, bir işi başlatmaq üçün go yazırsan və o iş arxa planda davam edir.
+
+
+
+Asinxron proqramlaşdırma — proqramda bir iş digər işin tamamlanmasını gözləmədən davam etdiyi proqramlaşdırma üsuludur.
+
+Sadə dillə desək:
+Əgər bir proqram asinxron yazılıbsa, o zaman vaxt aparan əməliyyatlar (məsələn, fayl oxumaq, internetdən məlumat almaq və s.) proqramın digər hissələrini dayandırmadan işləyə bilər.
+
+
+
+Sinxron proqramlaşdırma — proqramın tapşırıqları ardıcıllıqla və bir-birinin tamamlanmasını gözləyərək yerinə yetirməsidir.
+
+Sadə dillə desək:
+Proqram bir əmri yerinə yetirir, o bitməyincə növbəti əmri başlamır. Yəni hər iş növbə ilə görülür.
+
+
+
+Thread (axın) — kompüter proqramında eyni proses daxilində paralel işləyən ayrı bir icra yolu (yəni kod parçasıdır).
+
+Sadə dillə desək:
+Bir proqram işləyəndə adətən əsas bir axınla (main thread) başlayır. Əgər daha çox işi eyni anda görmək istəyirsə, əlavə thread-lər yaradır.
+
+Məsələn:
+Təsəvvür et bir restoranın mətbəxində:
+
+Bir aşpaz bir sifarişi hazırlayır — bu əsas thread kimidir.
+
+Daha çox sifariş gələndə başqa aşpazlar da işə başlayır — bu əlavə thread-lər kimidir.
+
+Bu sayədə bir neçə yemək eyni anda hazırlanır – yəni paralel iş.
+
+
+numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	go f1()
+	fmt.Println("Hello")
+}
+
+func f1() {
+	fmt.Println("f1")
+}
+
+                          ter : Hello (cixacaq cunki bu asinxron calisir !)
+
+elave numune :
+
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	go f1()
+	fmt.Println("Hello")
+	time.Sleep(3 * time.Second)
+}
+
+func f1() {
+	fmt.Println("f1")
+}
+
+                          ter : Hello
+                                f1
+ 
+elave numune :
+
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+func main() {
+
+	wg := sync.WaitGroup{}
+
+	wg.Add(2)
+
+	func() {
+		defer wg.Done()
+		fmt.Println("f1")
+	}()
+
+	func() {
+		defer wg.Done()
+		fmt.Println("f2")
+	}()
+
+	wg.Wait() //blocked olur yeni f1 ve f2 olmadan asagi setire kecmir
+
+	fmt.Println("Hello")
+}
+                  
+                           ter : f1
+                                 f2
+                                 Hello
+******************************************************************************************************************
+Unbuffered Channellar :
+
+Channel, Go dilində məlumatın goroutinlər (yəni paralel işləyən funksiyalar) arasında təhlükəsiz və sinxron şəkildə ötürülməsi üçün istifadə olunan bir "borudur".
+
+numune :
+package main
+
+import "fmt"
+
+func main() {
+	MyChannel := make(chan string)
+
+	go func() {
+		MyChannel <- "Hello World" // melumati menimsetmek ucun
+	}()
+	// blocking
+	message := <-MyChannel // kanaldan melumat almaq ucun
+
+	fmt.Println(message)
+
+}
+                   ter : Hello World
+
+elave numune :
+package main
+
+import "fmt"
+
+func main() {
+	MyChannel := make(chan string)
+
+	go func() {
+		MyChannel <- "Hello World" // melumati menimsetmek ucun
+	}()
+	// blocking
+	message, IsClosed := <-MyChannel // kanaldan melumat almaq ucun
+
+	fmt.Println(message, IsClosed)
+
+}
+                ter :   Hello World true
+
+elave numune :
+package main
+
+import "fmt"
+
+func main() {
+	MyChannel := make(chan string)
+
+	go func() {
+
+		message := <-MyChannel
+		fmt.Println(message)
+	}()
+
+	fmt.Println("end")
+
+}
+            ter : end
+
+elave numune :
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	myChannel := make(chan int)
+
+	go func() {
+		for i := 0; i <= 10; i++ {
+			myChannel <- i
+
+			fmt.Println("melumat", i)
+			time.Sleep(1 * time.Second)
+		}
+		close(myChannel)
+	}()
+
+	for {
+		data, isOpen := <-myChannel
+		if isOpen == false {
+			break
+		}
+
+		fmt.Println("alinan datalar", data)
+	}
+}
+            
+ter : melumat 0
+alinan datalar 0
+melumat 1
+alinan datalar 1
+melumat 2
+alinan datalar 2
+melumat 3
+alinan datalar 3
+melumat 4
+alinan datalar 4
+melumat 5
+alinan datalar 5
+melumat 6
+alinan datalar 6
+melumat 7
+alinan datalar 7
+melumat 8
+alinan datalar 8
+melumat 9
+alinan datalar 9
+melumat 10
+alinan datalar 10
+*************************************************************************************************************************                      
+Buffered Channellar ve Select :
+
+numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	myChannel := make(chan int, 2)
+	myChannel <- 1
+	myChannel <- 2
+
+	fmt.Println((<-myChannel), <-myChannel) // oxuyub qutardi , birde bunlar queue kimi isleyir
+	// ve tezden channle i doldurmaq olur (:
+	myChannel <- 3
+	myChannel <- 6
+	fmt.Println((<-myChannel), <-myChannel)
+
+}
+         ter : 1 2
+               3 6
+
+elave numune :
+
+package main
+
+import "fmt"
+
+func main() {
+	bufferedChannle := make(chan int, 4)
+
+	go func() {
+		for i := 0; i <= 10; i++ {
+			bufferedChannle <- i
+		}
+		close(bufferedChannle)
+	}()
+	for data := range bufferedChannle {
+		fmt.Println(data)
+	}
+}
+
+ter :0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+elave numune : (1-ci hal)  (burada ilk hansi channle acilarsa o cap olunur ancaq bu selectde olur)
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	channle1 := make(chan string)
+	channle2 := make(chan string)
+	var data1 string
+	var data2 string
+	go func() {
+		time.Sleep(1 * time.Second)
+		channle1 <- "Hello"
+	}()
+
+	go func() {
+		time.Sleep(5 * time.Second)
+		channle2 <- "World"
+	}()
+
+	select {
+	case data1 = <-channle1:
+		fmt.Println("channel1 :", data1)
+	case data2 = <-channle2:
+		fmt.Println("channel2 :", data2)
+	}
+}
+                              ter : channel1 : Hello
+
+(2-ci hal)
+
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	channle1 := make(chan string)
+	channle2 := make(chan string)
+	var data1 string
+	var data2 string
+	go func() {
+		time.Sleep(5 * time.Second)
+		channle1 <- "Hello"
+	}()
+
+	go func() {
+		time.Sleep(1 * time.Second)
+		channle2 <- "World"
+	}()
+
+	select {
+	case data1 = <-channle1:
+		fmt.Println("channel1 :", data1)
+	case data2 = <-channle2:
+		fmt.Println("channel2 :", data2)
+	}
+}
+                ter : channel2 : World   
+
+elave numune :
+
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	channle1 := make(chan string)
+	channle2 := make(chan string)
+	var data1 string
+	var data2 string
+	go func() {
+		time.Sleep(1 * time.Second)
+		channle1 <- "Hello"
+	}()
+
+	go func() {
+		time.Sleep(1 * time.Second)
+		channle2 <- "World"
+	}()
+
+	select {
+	case data1 = <-channle1:
+		fmt.Println("channel1 :", data1)
+	case data2 = <-channle2:
+		fmt.Println("channel2 :", data2)
+	default:
+		fmt.Println("data gelmedi")
+	}
+}
+                    ter : data gelmedi  (cunki her 2si eyni vaxtda calisir)
+********************************************************************************************************************
+Golang Context Kavramı ve Monitoring :
+
+numune : (burada 3 saniye 10dan boyuk olmadigi ucun legv edildi )
+package main
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+type Product struct {
+	Id   int64
+	Name string
+}
+
+var productChannle = make(chan Product)
+
+func main() {
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
+	defer cancel()
+	go GetProductDetailsFromExternalService(19)
+	select {
+	case productDetail := <-productChannle:
+		fmt.Println("detallar geldi :", productDetail)
+	case <-ctx.Done():
+		fmt.Println("ctx legv edildi")
+	}
+	fmt.Println("son")
+
+}
+
+func GetProductDetailsFromExternalService(productId int64) {
+	time.Sleep(10 * time.Second)
+
+	productChannle <- Product{
+		Id:   productId,
+		Name: "paltaryuyan",
+	}
+}
+
+          ter :ctx legv edildi
+               son
+
+elave numune : (burada 2 saniye 3den kicik oldugu ucun legv edilmedi)
+package main
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+type Product struct {
+	Id   int64
+	Name string
+}
+
+var productChannle = make(chan Product)
+
+func main() {
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
+	defer cancel()
+	go GetProductDetailsFromExternalService(19)
+	select {
+	case productDetail := <-productChannle:
+		fmt.Println("detallar geldi :", productDetail)
+	case <-ctx.Done():
+		fmt.Println("ctx legv edildi")
+	}
+	fmt.Println("son")
+
+}
+
+func GetProductDetailsFromExternalService(productId int64) {
+	time.Sleep(2 * time.Second)
+
+	productChannle <- Product{
+		Id:   productId,
+		Name: "paltaryuyan",
+	}
+}
+              ter : detallar geldi : {19 paltaryuyan}
+                    son
+**********************************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
